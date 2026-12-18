@@ -971,6 +971,25 @@ footer{padding:28px 0;text-align:center;color:var(--mute)}
 <h3>CLÁUSULA FINAL - ACEITE E ASSINATURAS</h3>
 <p>As partes declaram que leram o contrato, preencheram os campos e anexos aplicáveis e receberam oportunidade de esclarecer dúvidas. O orçamento/proposta gerado pelo site da L.i.S-Eventos em {{HOJE}} integra este contrato apenas quanto aos itens expressamente aceitos. O contrato poderá ser assinado em vias físicas ou por meio eletrônico com evidência de autoria e integridade.</p>
 </template>
+<template id="tplEspLoja">
+<h3>ANEXO OPERACIONAL - ANIMAÇÃO DE LOJA / AÇÃO PROMOCIONAL</h3>
+<p>Serviço: 01 animador profissional, com caracterização de personagem à escolha do CONTRATANTE (Mímico, Homem-Aranha ou Round 6), conforme indicado no quadro de agendamento. Interação com clientes e divulgação de promoções da loja. Modalidade contratada: {{SOMTXT}}</p>
+<p>Local, data e horário devem ser confirmados previamente. A reserva da data está sujeita à disponibilidade da agenda. Dependendo da localização do evento, poderá haver ajuste no valor referente ao deslocamento. Itens não descritos neste anexo dependem de orçamento e aceite escritos.</p>
+<h3>CLÁUSULA ESPECIAL - AÇÃO PROMOCIONAL E LOCAL</h3>
+<p>O CONTRATANTE é responsável por obter as autorizações do local da ação (loja, shopping, condomínio ou via pública), por garantir espaço seguro e adequado e por informar previamente as regras do local. A CONTRATADA seguirá as regras razoáveis do local, inclusive limites de volume sonoro. O animador não realiza vendas, não manuseia dinheiro e não responde por preços, estoque, prazos ou promessas comerciais da loja.</p>
+<h3>CLÁUSULA ESPECIAL - CONTEÚDO DA DIVULGAÇÃO</h3>
+<p>As informações, promoções e falas de divulgação serão fornecidas ou aprovadas pelo CONTRATANTE, que responde pela veracidade e pela legalidade do conteúdo. A CONTRATADA poderá recusar conteúdo ilegal, enganoso, ofensivo ou discriminatório, sem que isso seja falha na prestação do serviço.</p>
+
+</template>
+<template id="tplEspPint">
+<h3>ANEXO OPERACIONAL - PINTURA ARTÍSTICA</h3>
+<p>Serviço de pintura artística, sem equipamento de som, DJ ou recreação musical. Inclui: profissional caracterizada; tintas antialérgicas e próprias para pele; diversos modelos (borboletas, heróis, flores, animais, entre outros); organização de fila; material incluso. O CONTRATANTE deve separar uma mesa e 2 cadeiras para o material, em local iluminado, para que o trabalho tenha a melhor qualidade possível.</p>
+<h3>CLÁUSULA ESPECIAL - SAÚDE E PELE</h3>
+<p>As tintas utilizadas são antialérgicas e próprias para pele. Ainda assim, o CONTRATANTE informará previamente alergias, pele sensível, feridas ou restrições conhecidas dos participantes. A CONTRATADA poderá recusar a pintura em pele irritada, ferida ou com restrição informada. Em caso de reação, a pintura deve ser removida com água e sabão e, se necessário, deve-se procurar atendimento médico. A pintura em crianças pressupõe autorização dos pais ou responsáveis legais.</p>
+<h3>CLÁUSULA ESPECIAL - ATENDIMENTO E FILA</h3>
+<p>A quantidade de pinturas depende do tempo contratado, da complexidade dos desenhos e do número de participantes. A fila será organizada pela equipe, e os desenhos pedidos dependem dos modelos disponíveis. A pintura em adultos é feita apenas nos que desejarem participar. O CONTRATANTE informará previamente o público e a faixa etária estimados.</p>
+
+</template>
 <footer>L.i.S-Eventos · <a href="https://www.instagram.com/l.i.s_eventos/" target="_blank" rel="noopener">@l.i.s_eventos</a> · WhatsApp (21) 99034-2094 · <a href="https://share.google/AL109tzBDnD6aSou0" target="_blank" rel="noopener">Avaliações no Google</a></footer>
 
 <a class="zap" id="zap" href="#" target="_blank" rel="noopener" aria-label="Chamar a L.i.S-Eventos no WhatsApp">💬 WhatsApp</a>
@@ -1003,7 +1022,7 @@ const SERVICOS = [
   {n:"Estação de fini",i:"🍬",c:"#16a05a",p:450,de:1},
   {n:"Personagem de festa",i:"🕷️",c:"#c1272d",pick:CH,opts:[["até 40 minutos",250],["até 1h30",350],["até 2h30",450],["até 3h30",550],["até 4h30",650]]},
   {n:"Papai Noel (por hora)",i:"🎅",c:"#b3262d",p:300,qty:"Horas"},
-  {n:"Animação de loja ou comércio",i:"🛍️",c:"#3a3f8f",pick:["Mímico","Homem-Aranha","Round 6"],opts:[["1 hora",250],["1h30",280],["2 horas",320],["3 horas",380],["4 horas",460],["5 horas",550],["6 horas",640],["7 horas",730]]},
+  {n:"Animação de loja ou comércio",i:"🛍️",c:"#3a3f8f",pick:["Mímico","Homem-Aranha","Round 6"],som:["Com som","Sem som"],opts:[["1 hora",250],["1h30",280],["2 horas",320],["3 horas",380],["4 horas",460],["5 horas",550],["6 horas",640],["7 horas",730]]},
   {n:"Pintura artística",i:"🎨",c:"#ff8a3d",opts:[["2 horas",280],["3 horas",350],["4 horas",440]]}
 ];
 // ==========================
@@ -1014,7 +1033,7 @@ const sel=(id,a)=>`<select id="${id}">${a.map((x,j)=>`<option value="${j}">${x}<
 const minimo=s=>s.opts?Math.min(...s.opts.map(o=>o[1])):s.min||s.p;
 $("galeria").innerHTML=SERVICOS.map(s=>`<div class="tile" style="background:${s.c}"><i aria-hidden="true">${s.i}</i>${nome(s)}</div>`).join("");
 $("svcs").innerHTML=SERVICOS.map((s,k)=>{
-  const ex=(s.pool?`<label class="qty"><span><input type="checkbox" id="pool"> Com piscina</span></label><a class="note" href="#cronograma">📅 Ver como funciona a animação</a>`:"")+(s.pick?sel("p"+k,s.pick):"")+(s.opts?sel("o"+k,s.opts.map(o=>o[0])):"")+(s.qty?`<span>${s.qty}: <input type="number" min="1" max="12" value="1" id="h${k}" inputmode="numeric"></span>`:"");
+  const ex=(s.pool?`<label class="qty"><span><input type="checkbox" id="pool"> Com piscina</span></label><a class="note" href="#cronograma">📅 Ver como funciona a animação</a>`:"")+(s.pick?sel("p"+k,s.pick):"")+(s.som?sel("s"+k,s.som):"")+(s.opts?sel("o"+k,s.opts.map(o=>o[0])):"")+(s.qty?`<span>${s.qty}: <input type="number" min="1" max="12" value="1" id="h${k}" inputmode="numeric"></span>`:"");
   const de=(s.opts||s.min||s.de)?"a partir de ":"";
   return `<div><label class="svc"><input type="checkbox" data-k="${k}"><span class="nm">${s.n}</span><b>${de?"<small>a partir de</small>":""}${brl(minimo(s))}</b></label>${ex?`<div class="qty" id="q${k}">${ex}</div>`:""}</div>`}).join("");
 $("data").min=new Date().toISOString().slice(0,10);
@@ -1024,9 +1043,9 @@ function item(s,k){
   let v,n=nome(s),de=!!s.de;
   const q=s.qty?Math.max(1,+$("h"+k).value||1):1;
   if(s.f){const r=s.f();v=r.v;n+=r.n||"";de=false}
-  else if(s.opts){const [l,p,h]=s.opts[$("o"+k).value];v=p*q;n+=" – "+l;if(s.ex&&d>h)v+=s.ex*(d-h);de=false}
+  else if(s.opts){const [l,p,h]=s.opts[$("o"+k).value];v=p*q;n+=" – "+l;if(s.ex&&d>h)v+=s.ex*(d-h);if(s.som&&$("s"+k).value==="1")v-=50;de=false}
   else v=s.p*q;
-  if(s.pick)n+=" ("+s.pick[$("p"+k).value]+")";
+  if(s.pick)n+=" ("+s.pick[$("p"+k).value]+")";if(s.som)n+=" – "+s.som[$("s"+k).value].toLowerCase();
   if(s.qty&&q>1)n+=" × "+q;
   return {n,v,de};
 }
@@ -1105,15 +1124,15 @@ const hh=n=>{const h=Math.floor(n),m=Math.round((n-h)*60);return String(h).padSt
 const CRONO='<h2>Cronograma do serviço</h2><p>Faz parte deste contrato o seguinte cronograma de Som e Animação (pacote de 4 horas):</p><ul><li><b>1ª hora – Pinturinhas:</b> pinturas artísticas nas crianças e também nos adultos que desejarem participar.</li><li><b>2ª hora – Brincadeiras infantis:</b> brincadeiras, dinâmicas e atividades recreativas com as crianças.</li><li><b>3ª hora – Diversão para todos:</b> as brincadeiras continuam e os adultos são convidados a participar junto com as crianças.</li><li><b>Parabéns:</b> realizado uma hora antes do encerramento do evento.</li><li><b>4ª hora – Encerramento:</b> música, animação e alegria para todos os convidados.</li></ul><p>A ordem e a duração das atividades poderão ser adaptadas pela equipe conforme o andamento da festa, as condições do local e a participação dos convidados, sem prejuízo do tempo total contratado. Em durações diferentes de 4 horas, o roteiro é ajustado proporcionalmente.</p>';
 function geralHtml(modo,q,incerto){
   const resta=Math.max(0,q.total-200);
-  const v={TOTAL:brl(q.total),NOTAVALOR:incerto?" (valor “a partir de”, que pode variar conforme a localidade do evento e a quantidade de horas do serviço; o valor final será confirmado por escrito antes da assinatura)":"",SALDO:brl(resta),INICIO:esc($("hora").value),FIM:fim(q.h),HORAS:hh(q.h),HOJE:new Date().toLocaleDateString("pt-BR"),TIPO:esc($("tipo").value)};
+  const semSom=/sem som/.test((q.linhas[0]||{}).n||"");const v={SOMTXT:semSom?"SEM SOM: sem caixa de som e sem microfone; a animação é feita sem amplificação sonora.":"COM SOM: inclui caixa de som portátil e microfone sem fio, que o animador poderá usar para divulgação de promoções, chamadas de clientes e interação com o público.",TOTAL:brl(q.total),NOTAVALOR:incerto?" (valor “a partir de”, que pode variar conforme a localidade do evento e a quantidade de horas do serviço; o valor final será confirmado por escrito antes da assinatura)":"",SALDO:brl(resta),INICIO:esc($("hora").value),FIM:fim(q.h),HORAS:hh(q.h),HOJE:new Date().toLocaleDateString("pt-BR"),TIPO:esc($("tipo").value)};
   const sub=s=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>v[k]??"");
-  return sub(document.getElementById({cer:"tplEspCer",rec:"tplEspRec",est:"tplEspEst"}[modo]).innerHTML)+sub(document.getElementById("tplGeral").innerHTML);
+  return sub(document.getElementById({cer:"tplEspCer",rec:"tplEspRec",est:"tplEspEst",loja:"tplEspLoja",pint:"tplEspPint"}[modo]).innerHTML)+sub(document.getElementById("tplGeral").innerHTML);
 }
 function ctrHtml(q0,idx){
   const L=q0.linhas.length?[q0.linhas[idx||0]]:[];
   const q={...q0,linhas:L,total:L.reduce((a,l)=>a+(l.v||0),0)};
-  const l0=L[0];const somAn=!!l0&&/^Som e animação/.test(l0.n);const coreo=!!l0&&/^Coreógrafo/.test(l0.n);const n0=l0?l0.n:"";const modo=coreo?"coreo":/^(DJ|Som \+ DJ)/.test(n0)?"dj":/^(Personagem|Papai Noel)/.test(n0)?"pers":/^Dançarinos/.test(n0)?"danc":/^Cerimonialista/.test(n0)?"cer":/^Recepcionista/.test(n0)?"rec":/^Estação/.test(n0)?"est":"som";
-  const tit=modo==="cer"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – CERIMONIALISTA / ASSESSORIA DE EVENTO":modo==="rec"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – RECEPÇÃO DE CONVIDADOS":modo==="est"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – ESTAÇÕES DE SORVETE, AÇAÍ E/OU FINI":modo==="dj"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE SONORIZAÇÃO E DJ":modo==="pers"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – PERSONAGENS VIVOS":modo==="danc"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – DANÇARINOS DE PISTA / ANIMADORES DE PISTA":coreo?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE COREOGRAFIA":!l0?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE EVENTOS":(/^Som e animação/.test(l0.n)?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE SONORIZAÇÃO E ANIMAÇÃO DE EVENTOS":"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – "+esc(l0.n.split(" – ")[0]).toUpperCase());
+  const l0=L[0];const somAn=!!l0&&/^Som e animação/.test(l0.n);const coreo=!!l0&&/^Coreógrafo/.test(l0.n);const n0=l0?l0.n:"";const modo=coreo?"coreo":/^(DJ|Som \+ DJ)/.test(n0)?"dj":/^(Personagem|Papai Noel)/.test(n0)?"pers":/^Dançarinos/.test(n0)?"danc":/^Cerimonialista/.test(n0)?"cer":/^Recepcionista/.test(n0)?"rec":/^Estação/.test(n0)?"est":/^Animação de loja/.test(n0)?"loja":/^Pintura/.test(n0)?"pint":"som";const padr=["cer","rec","est","loja","pint"].includes(modo);
+  const tit=modo==="loja"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – ANIMAÇÃO DE LOJA / AÇÃO PROMOCIONAL":modo==="pint"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – PINTURA ARTÍSTICA":modo==="cer"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – CERIMONIALISTA / ASSESSORIA DE EVENTO":modo==="rec"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – RECEPÇÃO DE CONVIDADOS":modo==="est"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – ESTAÇÕES DE SORVETE, AÇAÍ E/OU FINI":modo==="dj"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE SONORIZAÇÃO E DJ":modo==="pers"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – PERSONAGENS VIVOS":modo==="danc"?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – DANÇARINOS DE PISTA / ANIMADORES DE PISTA":coreo?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE COREOGRAFIA":!l0?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE EVENTOS":(/^Som e animação/.test(l0.n)?"CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE SONORIZAÇÃO E ANIMAÇÃO DE EVENTOS":"CONTRATO DE PRESTAÇÃO DE SERVIÇOS – "+esc(l0.n.split(" – ")[0]).toUpperCase());
   const v=(id,d="-")=>esc($(id).value.trim()||d);
   const [a,m,d]=$("data").value.split("-");
   const sinal=200,resta=Math.max(0,q.total-sinal);
@@ -1126,11 +1145,11 @@ function ctrHtml(q0,idx){
   +'<h2>Dados do representante da empresa (CONTRATADA)</h2><p>Nome: '+esc(REP.nome)+'</p><p>CPF: '+(esc(REP.cpf)||b)+' / RG: '+(esc(REP.rg)||b)+'</p><p>Endereço: '+(esc(REP.endereco)||b)+'</p><p>E-mail: '+(esc(REP.email)||b)+' / Celular: '+esc(REP.cel)+'</p>'
   +'<h2>Dados do contratante</h2><p>Nome completo: '+v("nome")+'</p><p>CPF: '+v("cpf")+'</p><p>Endereço completo: '+v("end")+'</p><p>E-mail: '+v("email")+'</p><p>Celular: '+v("tel")+'</p>'
   +'<h2>Dados do evento</h2><p>Tipo de evento: '+v("tipo")+'</p><p>Local do evento: '+v("local")+($("ref").value.trim()?' (referência: '+v("ref")+')':'')+'</p><p>Data do evento: '+d+'/'+m+'/'+a+'</p><p>Horário de início e término: '+v("hora")+' às '+fim(q.h)+'</p><p>Nome e idade do(a) aniversariante: '+v("aniv")+'</p><p>Tema da festa: '+v("tema")+'</p><p>Músicas que podem tocar: '+v("mus")+'</p><p>Músicas que não podem tocar: '+v("nmus")+'</p>'
-  +'<div class="box"><p><b>Agendamento L.I.S-EVENTOS</b></p><p>'+(coreo?'Estamos agendando ensaios para o serviço de coreografia, nas datas e horários combinados entre as partes, sendo:':(modo==="cer"||modo==="rec"||modo==="est")?'Estamos agendando a data acordada acima para o serviço abaixo, sendo:':modo==="pers"?'Estamos agendando a data acordada acima para a apresentação do(s) personagem(ns) abaixo, no horário combinado entre as partes, sendo:':modo==="danc"?'Estamos agendando a data acordada acima para os serviços de dançarinos de pista / animadores de pista abaixo, com os horários de entrada e saída combinados pelo WhatsApp, sendo:':'Estamos agendando a data acordada acima para o(s) serviço(s) abaixo, com duração de '+hh(q.h)+' horas de serviços no total no dia do evento, chegando de 1 hora a 30 minutos antes do início.')+'</p>'+serv
-  +'<p>'+(modo==="danc"?'A extensão do período de atuação depende da disponibilidade dos profissionais e está sujeita à cobrança de valor adicional.':(modo==="cer"||modo==="rec"||modo==="est")?'Tempo extra depende de disponibilidade e autorização expressa, com preço e forma de cobrança combinados por escrito.':'Caso seja necessário ultrapassar o tempo conforme contratado, será cobrado uma taxa de '+(coreo||modo==="pers"?'R$ 100,00 (cem reais)':'R$ 150,00 (cento e cinquenta reais)')+' a cada hora extra'+(coreo?', com acréscimo proporcional para períodos menores':'')+'.')+'</p>'
+  +'<div class="box"><p><b>Agendamento L.I.S-EVENTOS</b></p><p>'+(coreo?'Estamos agendando ensaios para o serviço de coreografia, nas datas e horários combinados entre as partes, sendo:':padr?'Estamos agendando a data acordada acima para o serviço abaixo, sendo:':modo==="pers"?'Estamos agendando a data acordada acima para a apresentação do(s) personagem(ns) abaixo, no horário combinado entre as partes, sendo:':modo==="danc"?'Estamos agendando a data acordada acima para os serviços de dançarinos de pista / animadores de pista abaixo, com os horários de entrada e saída combinados pelo WhatsApp, sendo:':'Estamos agendando a data acordada acima para o(s) serviço(s) abaixo, com duração de '+hh(q.h)+' horas de serviços no total no dia do evento, chegando de 1 hora a 30 minutos antes do início.')+'</p>'+serv
+  +'<p>'+(modo==="danc"?'A extensão do período de atuação depende da disponibilidade dos profissionais e está sujeita à cobrança de valor adicional.':padr?'Tempo extra depende de disponibilidade e autorização expressa, com preço e forma de cobrança combinados por escrito.':'Caso seja necessário ultrapassar o tempo conforme contratado, será cobrado uma taxa de '+(coreo||modo==="pers"?'R$ 100,00 (cem reais)':'R$ 150,00 (cento e cinquenta reais)')+' a cada hora extra'+(coreo?', com acréscimo proporcional para períodos menores':'')+'.')+'</p>'
   +'<p>Valor total da prestação de serviço: '+brl(q.total)+(incerto?' (valor “a partir de”: pode variar conforme a localidade do evento e a quantidade de horas do serviço; o valor final será confirmado antes da assinatura)':'')+'.</p>'
   +'<p>Valor de sinal: R$ 200,00, restando '+brl(resta)+' até o dia do evento. '+(coreo?'Formas de pagamento conforme a Cláusula 5ª.':'Valor será pago via pix ou em espécie.')+'</p></div>'
-  +(somAn?CRONO:"")+(["cer","rec","est"].includes(modo)?geralHtml(modo,q,incerto):document.getElementById({coreo:"tplCoreo",dj:"tplDJ",pers:"tplPers",danc:"tplDanc"}[modo]||"tplClausulas").innerHTML)
+  +(somAn?CRONO:"")+(padr?geralHtml(modo,q,incerto):document.getElementById({coreo:"tplCoreo",dj:"tplDJ",pers:"tplPers",danc:"tplDanc"}[modo]||"tplClausulas").innerHTML)
   +'<h2>Dados e assinaturas</h2><h4>CONTRATANTE</h4><p>Nome: '+v("nome",b)+'</p><p>CPF/CNPJ: '+v("cpf",b)+'</p><p>Telefone: '+v("tel",b)+'</p><p>Data e assinatura digital: '+b+b+'</p>'
   +'<h4>CONTRATADA</h4><p>L.I.S-Eventos</p><p>Representante Legal: '+esc(REP.nome)+'</p><p>CPF: '+(esc(REP.cpf)||b)+'</p><p>Data e assinatura digital: '+b+b+'</p>'
   +'<h2>Mensagem final</h2><p>A L.I.S-Eventos agradece pela confiança depositada em nossa equipe. Nosso compromisso é proporcionar uma experiência especial, com alegria, organização, profissionalismo e dedicação, contribuindo para que cada evento seja marcado por momentos inesquecíveis. Agradecemos pela oportunidade de fazer parte desse momento!</p><p>Atenciosamente, '+esc(REP.nome)+'<br>Representante Legal – L.I.S-Eventos</p>';
